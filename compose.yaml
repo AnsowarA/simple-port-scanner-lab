@@ -1,0 +1,14 @@
+# Private practice network. No ports are published to the host.
+services:
+  exposed:
+    build: ./lab
+    image: portlab-target
+  hardened:
+    image: portlab-target
+    environment:
+      REDIS_BIND: 127.0.0.1
+    depends_on: [exposed]
+  scanner:
+    build: .
+    image: portlab-scanner
+    depends_on: [exposed, hardened]
